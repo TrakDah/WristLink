@@ -47,6 +47,7 @@ jobs:
     concurrency: release
     permissions:
       contents: write
+      actions: read   # to fetch the files built above
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
