@@ -3,7 +3,6 @@ name: Build
 on:
   push:
     branches: ['**']
-    tags: ['v*']
   pull_request:
 
 permissions:
@@ -38,22 +37,29 @@ jobs:
           path: dist/*.zip
           if-no-files-found: error
 
-  # A version tag makes a draft release. A person publishes it.
+  # Every change on main keeps a draft release for the version in package.json up to date.
+  # A person publishes it; GitHub makes the tag at that moment. A published version is never changed.
   release:
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: windows
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    concurrency: release
     permissions:
       contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
     steps:
-      - env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          TAG: ${{ github.ref_name }}
-        run: |
+      - run: |
           gh run download "$GITHUB_RUN_ID" --name WristLink --dir files
           cd files
-          test -f "WristLink-${TAG#v}.zip" && test -f "WristLink-${TAG#v}-source.zip"
+          version=$(ls WristLink-*-source.zip | sed -E 's/^WristLink-(.*)-source\.zip$/\1/')
+          test -f "WristLink-$version.zip"
           sha256sum *.zip > SHA256SUMS.txt
-          gh release create "$TAG" --draft --prerelease --verify-tag --title "WristLink ${TAG#v} beta" --generate-notes ./*
+          state=$(gh release view "v$version" --json isDraft --jq .isDraft 2>/dev/null || echo none)
+          case "$state" in
+            none) gh release create "v$version" --draft --prerelease --target "$GITHUB_SHA" --title "WristLink $version beta" --notes "Download WristLink-$version.zip, extract it and open WristLink.exe. README.txt has the instructions." ./* ;;
+            true) gh release upload "v$version" --clobber ./* && gh release edit "v$version" --draft --target "$GITHUB_SHA" ;;
+            *) echo "v$version is already published; nothing changed" ;;
+          esac
