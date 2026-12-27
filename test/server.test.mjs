@@ -264,7 +264,7 @@ test('a newer version that is running is kept', async (t) => {
   assert.match(fs.readFileSync(path.join(dir, 'receiver.log'), 'utf8'), /99\.0\.0 is already running; it is newer and is kept/);
 });
 
-test('first starts at the same time get the same token', async (t) => {
+for (let round = 1; round <= 5; round++) test(`first starts at the same time get the same token, ${round}`, async (t) => {
   const dir = path.join(temp(t), 'data');
   const code = `import { load } from ${JSON.stringify(pathToFileURL(path.join(root, 'src/settings.js')).href)}; process.stdout.write(load(${JSON.stringify(dir)}).token)`;
   const tokens = await Promise.all(Array.from({ length: 8 }, () => new Promise((resolve, reject) => {
