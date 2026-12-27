@@ -1,0 +1,3 @@
+*.shortcut binary
+*.ico binary
+*.txt -text

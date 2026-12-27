@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#11191f"><title>WristLink</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2319262e'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23a6e2c0' stroke-width='3'/%3E%3Cpath d='M16 11v5l3 2' fill='none' stroke='%23a6e2c0' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#11191f;color:#f1f5f5;font:15px/1.5 system-ui,-apple-system,sans-serif}main{max-width:680px;margin:auto;padding:28px 20px 48px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:32px}.brand{font-weight:750;font-size:21px;letter-spacing:-.7px}.muted{color:#a1b0b7}.tag{color:#84d8ad;font-size:12px;font-weight:650}h1{font-size:clamp(28px,6vw,42px);line-height:1.12;letter-spacing:-1.3px;margin:0 0 10px}h2{font-size:18px;margin:0 0 8px}p{margin:0 0 15px}section{border:1px solid #34434c;background:#19262e;border-radius:20px;padding:20px;margin-top:16px}.pair{display:flex;flex-wrap:wrap;align-items:center;gap:22px}.qr{display:block;width:172px;height:172px;border-radius:12px;background:white;image-rendering:pixelated}.pair-details{flex:1;min-width:190px}label{display:block;font-size:13px;font-weight:650;margin-bottom:7px}select,input{font:inherit;width:100%;border:1px solid #43525b;border-radius:9px;background:#11191f;color:#eff4f4;padding:11px}input{font-size:12px}button,.action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 15px;border:0;border-radius:9px;background:#a6e2c0;color:#14251c;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}.action.secondary,button.secondary{color:#e4eded;background:#293b45;border:1px solid #45535d}.full{width:100%;margin-top:10px}.step{color:#95d6b1;font-size:12px;font-weight:750;text-transform:uppercase;letter-spacing:1.2px;margin-bottom:6px}.control{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #35434c;padding:12px 0;gap:10px}.control:last-child{padding-bottom:0}.control small{display:block;color:#a1b0b7}.pending{font-size:12px;color:#a1b0b7}.copy-msg{min-height:23px;margin-top:8px;color:#a6e2c0;font-size:13px}a{color:#a6e2c0}details{margin-top:18px}summary{cursor:pointer;color:#a6e2c0}code{overflow-wrap:anywhere}ol{padding-left:22px}li{margin:7px 0}.notice{font-size:13px;color:#acbdc4;margin-top:20px}footer{margin-top:22px;font-size:13px}
+.row{display:flex;flex-wrap:wrap;gap:10px}.state{font-size:18px;font-weight:700;margin-bottom:4px}button:disabled{opacity:.5;cursor:default}#note{min-height:24px;margin-top:16px;color:#a6e2c0}#note.bad{color:#ffb4a5}.control code{font-size:12px;color:#a1b0b7}
+main{padding-top:20px}header{margin-bottom:26px}h1{font-size:30px}#power{gap:9px;min-height:38px;min-width:92px;padding:7px 14px}#power i{width:11px;height:11px;border-radius:2px;background:#ff7a6b}#power.start i{border-radius:0;background:#6fd99f;clip-path:polygon(0 0,100% 50%,0 100%)}#power:hover:enabled{border-color:#a1b0b7}
+.state{display:flex;align-items:center;gap:9px;margin:0}.state i{flex:none;width:11px;height:11px;border-radius:50%;background:#a1b0b7}.on i{background:#6fd99f}.wait i{background:#f0c35a}.demo i{background:#74b7f2}#detail{font-size:13px;margin:4px 0 0}#mode{margin-top:12px}#phone{font-size:14px;font-weight:500;color:#a1b0b7;margin-top:6px}#phone.on{color:#f1f5f5}#wall{font-size:13px;color:#f0c35a;margin:10px 0 0}#wall:empty{display:none}.main{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:20px}.main>*{min-height:50px;text-align:center}#firewall.alert{background:#f0c35a;color:#231b06;border-color:#f0c35a}
+footer{color:#a1b0b7;line-height:1.7}#folder,#quit{all:unset;cursor:pointer;color:#a6e2c0;text-decoration:underline}#folder:focus-visible,#quit:focus-visible{outline:2px solid #a6e2c0;outline-offset:3px}[hidden]{display:none!important}</style>
+</head>
+<body><main><header><span class="brand">WristLink <span class="muted" style="font-size:12px">BETA __VERSION__</span></span><button class="secondary" id="power" disabled><i></i><span>Stop</span></button></header>
+<h1>WristLink is running.</h1>
+<div class="state" id="sim" role="status"><i></i><span>Checking…</span></div><p class="muted" id="detail"></p>
+<div class="state" id="phone"><i></i><span></span></div><p id="wall" role="status"></p><button class="secondary" id="mode" hidden>Connect to MSFS</button>
+<div class="main"><a class="action" id="pair" href="setup">Open iPhone / Watch setup</a><button class="secondary" id="firewall">Configure Windows Firewall</button></div>
+<section><h2>Start with MSFS 2024</h2><div id="autostart"></div></section>
+<div id="note" role="status"></div>
+<footer>You can close this window, WristLink stays in the background.<br><button id="folder">Settings and log folder</button> · <button id="quit">Quit WristLink</button></footer>
+</main><script>
+const $=(id)=>document.getElementById(id);let wall='',quit=false,active=true,shown='';
+// The first time in a window of its own: a suitable size. After that Edge remembers what the user chose.
+try{if(!matchMedia('(display-mode: browser)').matches&&localStorage.sized!=='2'){let tries=0;const size=()=>{resizeTo(500,Math.min(660,screen.availHeight));setTimeout(()=>{if(outerWidth<560)localStorage.sized='2';else if(++tries<5)size()},300)};size()}}catch(e){}
+function state(kind,text,detail){$('sim').className='state '+kind;$('sim').lastChild.textContent=text;$('detail').textContent=detail||''}
+function note(text,bad){$('note').textContent=text;$('note').className=bad?'bad':''}
+async function post(path,data){
+  try{const r=await fetch(path,{method:'POST',headers:{'X-Remote':'1','Content-Type':'application/json'},body:JSON.stringify(data||{})});const j=await r.json();note(j.message||j.error,!r.ok)}
+  catch(e){note('WristLink did not answer.',true)}
+  shown='';if(!quit)await refresh()
+}
+function autostart(s){
+  const key=JSON.stringify([s.autostart,s.exe]);if(key===shown)return;shown=key;
+  const box=$('autostart');box.replaceChildren();
+  if(!s.autostart.length){box.textContent='MSFS 2024 was not found for this Windows user.';return}
+  for(const a of s.autostart){
+    const row=document.createElement('div'),text=document.createElement('div'),name=document.createElement('b'),small=document.createElement('small'),button=document.createElement('button');
+    row.className='control';button.className='secondary';name.textContent=a.edition;
+    const here=a.enabled&&s.exe&&a.path.toLowerCase()===s.exe.toLowerCase();
+    small.textContent=a.error||(here?'On':a.enabled?'On, but for another copy: '+a.path:'Off');
+    button.textContent=here?'Turn off':a.enabled?'Use this copy':'Turn on';
+    button.disabled=!!a.error||(!s.exe&&!here);
+    button.onclick=()=>{button.disabled=true;post('manage/autostart',{file:a.file,enable:!here})};
+    text.append(name,small);row.append(text,button);box.append(row);
+    if(a.enabled&&!here){const off=document.createElement('button');off.className='secondary';off.textContent='Turn off';off.onclick=()=>post('manage/autostart',{file:a.file,enable:false});row.append(off)}
+  }
+}
+async function refresh(){
+  if(quit)return;
+  try{
+    const r=await fetch('manage/state',{signal:AbortSignal.timeout(8000)});if(!r.ok)throw Error();const s=await r.json();if(quit)return;const demo=s.mode==='demo';
+    active=s.active;const power=$('power');power.disabled=false;power.className='secondary'+(active?'':' start');power.lastChild.textContent=active?'Stop':'Start';
+    document.querySelector('h1').textContent=active?'WristLink is running.':'WristLink is stopped.';
+    $('phone').className='state'+(s.phone_seen?' on':'');$('phone').lastChild.textContent=s.phone_seen?'Phone last seen '+new Date(s.phone_seen).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'No phone has connected yet';
+    if(!active)state('','Not listening to commands','Your phone and watch are refused until you press Start.');
+    else if(demo)state('demo','Demo mode','STATUS shows sample data and no commands reach MSFS.');
+    else if(s.sim_connected)state('on','MSFS connected');
+    else state('wait','Waiting for MSFS',s.sim_error);
+    $('mode').hidden=!demo||!active;autostart(s)
+  }catch(e){if(!quit){state('','WristLink does not answer','Open WristLink.exe to start it.');$('power').disabled=true}}
+}
+$('mode').onclick=()=>post('manage/mode',{mode:'simconnect'});
+$('folder').onclick=()=>post('manage/folder');
+$('power').onclick=()=>{$('power').disabled=true;post('manage/active',{active:!active})};
+async function firewall(){
+  try{const {state:w}=await(await fetch('manage/firewall')).json();wall=w;
+    $('wall').textContent=w==='blocked'?'A Windows Firewall rule blocks your phone. Choose Configure Windows Firewall.':w==='closed'?'Windows Firewall does not let your phone in yet. Choose Configure Windows Firewall.':w==='public'?'Windows treats this network as public, so your phone is blocked. At home, choose Private network in Windows network settings.':'';
+    $('firewall').className=w==='closed'||w==='blocked'?'alert':'secondary'}catch(e){}
+}
+$('firewall').onclick=async()=>{const b=$('firewall');await firewall();
+  const unblock=wall==='blocked';
+  if(unblock&&!confirm('A Windows Firewall rule blocks WristLink.\n\nUsually it was saved by choosing Cancel when Windows asked. If you or someone else made it on purpose, choose Cancel here.\n\nTurn off the blocking rule and let your phone in on your home network?'))return;
+  b.disabled=true;note('Answer the question from Windows. It may be waiting in the taskbar.');await post('manage/firewall',{unblock});b.disabled=false;firewall()};
+$('quit').onclick=async()=>{
+  quit=true;await post('shutdown');if($('note').className){quit=false;return refresh()}
+  document.querySelector('main').innerHTML='<h1>WristLink has quit.</h1><p class="muted">Open WristLink.exe to start it again. You can close this window.</p>'
+};
+firewall();addEventListener('focus',firewall);
+refresh();setInterval(refresh,3000);
+</script></body></html>
