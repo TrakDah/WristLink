@@ -75,7 +75,7 @@ if (windows) {
 }
 
 // 4. The complete source, in every release and as a zip of its own.
-const SOURCE = ['.gitignore', 'LICENSE.txt', 'README.md', 'README.txt', 'THIRD-PARTY-NOTICES.md', 'package.json', 'package-lock.json', 'src', 'assets', 'test', 'tools', 'licenses'];
+const SOURCE = ['.gitattributes', '.github', '.gitignore', 'LICENSE.txt', 'README.md', 'README.txt', 'THIRD-PARTY-NOTICES.md', 'package.json', 'package-lock.json', 'src', 'assets', 'test', 'tools', 'licenses'];
 const source = path.join(dist, `WristLink-${version}-source`);
 fs.rmSync(source, { recursive: true, force: true });
 for (const f of SOURCE) fs.cpSync(path.join(root, f), path.join(source, f), { recursive: true });

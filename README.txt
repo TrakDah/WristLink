@@ -1,7 +1,10 @@
-WRISTLINK - MSFS 2024 - v0.7.2 Beta
+WRISTLINK - MSFS 2024 - v0.8.0 Beta
 Windows receiver + iPhone and Apple Watch shortcuts
 
-WHAT IS NEW IN 0.7.2
+WHAT IS NEW IN 0.8.0
+First public version, under GPL 3 or later.
+
+NEW IN 0.7.2
 Configure Windows Firewall asks before it turns off a rule that blocks
 WristLink, and says so when something failed. exe.xml is only changed when it
 is correct XML. The complete source is in the source folder.

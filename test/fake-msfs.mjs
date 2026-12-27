@@ -9,7 +9,7 @@ const reply = (kind, payload = Buffer.alloc(0)) => {
 const text = (b, at) => b.toString('latin1', at, b.indexOf(0, at));
 const numbers = (...n) => { const b = Buffer.alloc(n.length * 4); n.forEach((v, i) => b.writeUInt32LE(v, i * 4)); return b; };
 
-export async function fakeMsfs({ port = 0, silent = false } = {}) {
+export async function fakeMsfs({ port = 0, pipe = null, silent = false } = {}) {
   const msfs = { fired: [], variables: new Map(), app: null, answer: true, pause: 0, reportPause: true, connections: 0, sockets: new Set() };
   const server = net.createServer((socket) => {
     const events = new Map();
@@ -48,7 +48,7 @@ export async function fakeMsfs({ port = 0, silent = false } = {}) {
       }
     });
   });
-  await new Promise((resolve) => server.listen(port, '127.0.0.1', resolve));
+  await new Promise((resolve) => (pipe ? server.listen(pipe, resolve) : server.listen(port, '127.0.0.1', resolve)));
   msfs.port = server.address().port;
   msfs.quit = () => { for (const s of msfs.sockets) s.write(reply(3)); };
   msfs.crash = () => { for (const s of msfs.sockets) s.destroy(); };

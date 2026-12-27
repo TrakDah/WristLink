@@ -1,6 +1,6 @@
 {
   "name": "wristlink",
-  "version": "0.7.2",
+  "version": "0.8.0",
   "description": "MSFS 2024 receiver for iPhone and Apple Watch shortcuts",
   "type": "module",
   "private": true,
